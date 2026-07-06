@@ -1,0 +1,15 @@
+[package]
+name = "adbc-ffi-issue"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Minimal reproduction of a non-idempotent AdbcError release in adbc_ffi (double-free)"
+repository = "https://github.com/fornwall/adbc-ffi-issue"
+publish = false
+
+[dependencies]
+# The abstract ADBC traits (for constructing an adbc_core::error::Error).
+adbc_core = "0.23"
+# The C-ABI driver exporter under test. `FFI_AdbcError` and its `TryFrom<Error>`
+# impl are public, which is all the reproduction needs.
+adbc_ffi = "0.23"
